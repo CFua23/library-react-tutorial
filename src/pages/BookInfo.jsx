@@ -1,8 +1,8 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 import { Link } from 'react-router-dom'
-import Rating from "../components/ui/Rating";
-import Price from "../components/ui/Price";
+import Rating from "../ui/Rating";
+import Price from "../ui/Price";
 
 const BookInfo = ({ books }) => {
   return (
@@ -24,7 +24,7 @@ const BookInfo = ({ books }) => {
           </figure>
           <div className="book__selected--description">
             <h2 className="books__selected--title">Crack the coding interview</h2>
-            <Rating rating="4.5" />
+            <Rating rating={4.5} />
             <div className="book__selected--price">
 <Price originalPrice={50} salePrice={null} />
             </div>
