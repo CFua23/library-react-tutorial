@@ -5,6 +5,7 @@ import Nav from './components/Nav';
 import { BrowserRouter as Router, Route, Switch} from 'react-router-dom'
 import Books from "./pages/Books";
 import { books } from "./data"
+import BookInfo from "./pages/BookInfo";
 
 
 function App() {
@@ -15,7 +16,8 @@ function App() {
     
     <Switch>
       <Route path="/" exact component={Home} />
-      <Route path="/books" render={() => <Books books={books}/>} />
+      <Route path="/books" exact render={() => <Books books={books}/>} />
+      <Route path="/books/1" render={() => <BookInfo books={books} />} />
 </Switch>
 <Footer />
     </div>
