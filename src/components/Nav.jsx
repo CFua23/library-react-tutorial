@@ -20,7 +20,7 @@ const Nav = () => {
 </Link>
 <ul className="nav__link">
   <li className="nav__list">
-    <Link to="/books" className="nav__link">
+    <Link to="/" className="nav__link">
     Home</Link>
   </li>
   <li className="nav__list">
