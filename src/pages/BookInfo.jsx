@@ -5,7 +5,7 @@ import Rating from "../ui/Rating";
 import Price from "../ui/Price";
 import Book from "../ui/Book";
 
-const BookInfo = ({ books, addToCart }) => {
+const BookInfo = ({ books, addToCart, cart }) => {
   const { id } = useParams();
   const book = books.find((book) => +book.id === +id);
   
@@ -14,9 +14,10 @@ const BookInfo = ({ books, addToCart }) => {
     addToCart(book);
   }
 
-  function bookExistsOnCart(cart) {
+  function bookExistsOnCart() {
     return cart.find((cartBook) => +cartBook.id === +id);
   }
+  
 
   return (
     <div id="books__body">
@@ -63,7 +64,7 @@ const BookInfo = ({ books, addToCart }) => {
                     </p>
                   </h3>
                 </div>
-                {bookExistsOnCart() ? (
+                {bookExistsOnCart(cart) ? (
                   <Link to={`cart`}className="book__link">
                     <button className="btn">Checkout</button>
                   </Link>
