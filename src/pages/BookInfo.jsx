@@ -1,13 +1,23 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React from "react";
+import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Rating from "../ui/Rating";
 import Price from "../ui/Price";
 import Book from "../ui/Book";
 
-const BookInfo = ({ books }) => {
+const BookInfo = ({ books, addToCart }) => {
   const { id } = useParams();
   const book = books.find((book) => +book.id === +id);
+  
+
+  function addBookToCart() {
+    addToCart(book);
+  }
+
+  function bookExistsOnCart(cart) {
+    return cart.find((cartBook) => +cartBook.id === +id);
+  }
+
   return (
     <div id="books__body">
       <main id="books__main">
@@ -53,7 +63,15 @@ const BookInfo = ({ books }) => {
                     </p>
                   </h3>
                 </div>
-                <button className="btn">Add to cart</button>
+                {bookExistsOnCart() ? (
+                  <Link to={`cart`}className="book__link">
+                    <button className="btn">Checkout</button>
+                  </Link>
+                ) : (
+                  <button className="btn" onClick={() => addBookToCart(book)}>
+                    Add to Cart
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -65,7 +83,7 @@ const BookInfo = ({ books }) => {
             </div>
             {books
               .filter((book) => book.rating === 5 && +book.id !== +id)
-              .slice (0, 4)
+              .slice(0, 4)
               .map((book) => (
                 <Book book={book} key={book.id} />
               ))}
