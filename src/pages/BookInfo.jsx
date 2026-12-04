@@ -65,7 +65,7 @@ const BookInfo = ({ books, addToCart, cart }) => {
                   </h3>
                 </div>
                 {bookExistsOnCart(cart) ? (
-                  <Link to={`cart`}className="book__link">
+                  <Link to="/cart" className="book__link">
                     <button className="btn">Checkout</button>
                   </Link>
                 ) : (
